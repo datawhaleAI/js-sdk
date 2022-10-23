@@ -111,13 +111,24 @@ export const CASE_001_ENCRYPT_AND_DECRYPT_STRING = [
         },
     },
     {
-        id: 'getEncryptionKey',
+        id: 'uint8arrayToString',
         action: ACTION.CALL,
-        module: async () => {
-            const toDecrypt = LitJsSdk.uint8arrayToString(
+        module: (async () => {
+
+            globalThis.CASE.toDecrypt = LitJsSdk.uint8arrayToString(
                 globalThis.CASE.encryptedSymmetricKey,
                 'base16'
             );
+
+            return globalThis.CASE.toDecrypt;
+
+        }),
+    },
+    {
+        id: 'getEncryptionKey',
+        action: ACTION.CALL,
+        module: async () => {
+            const toDecrypt = globalThis.CASE.toDecrypt;
 
             console.log('toDecrypt', toDecrypt);
 
@@ -140,6 +151,18 @@ export const CASE_001_ENCRYPT_AND_DECRYPT_STRING = [
                     globalThis.CASE.retrievedSymmKey,
             };
         },
+    },
+    {
+        id: 'base64StringToBlob',
+        action: ACTION.CALL,
+        module: (async () => {
+            const { encryptedString, retrievedSymmKey } =
+                globalThis.CASE;
+            
+            const blob = LitJsSdk.base64StringToBlob(encryptedString);
+
+            return `Type of "LitJsSdk.base64StringToBlob(encryptedString)" is ${LitJsSdk.getVarType(blob)}`;
+        }),
     },
     {
         id: 'decryptString',
