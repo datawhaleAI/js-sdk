@@ -7,6 +7,8 @@ export const CASE_XXX_TEMPLATE = [
     action: ACTION.SET,
     module: async () => {
 
+      globalThis.CASE = {};
+
       globalThis.CASE.chain = 'ethereum';
 
       globalThis.CASE.authSig = await LitJsSdk.checkAndSignAuthMessage({
@@ -29,5 +31,10 @@ export const CASE_XXX_TEMPLATE = [
 
       return globalThis.CASE;
     },
+  },
+  {
+    id: '',
+    action: ACTION.CALL,
+    module: async () => {}
   }
 ];
