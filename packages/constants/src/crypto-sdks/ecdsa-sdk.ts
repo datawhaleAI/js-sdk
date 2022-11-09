@@ -1,13 +1,26 @@
 // @ts-nocheck
 
-if (
-    typeof global.TextEncoder === 'undefined' ||
-    typeof global.TextDecoder === 'undefined'
-) {
-    const { TextEncoder, TextDecoder } = require('util');
-    global.TextEncoder = TextEncoder;
-    global.TextDecoder = TextDecoder;
-}
+// const isNode = () => {
+//     var isNode = false;    
+//     if (typeof process === 'object') {
+//       if (typeof process.versions === 'object') {
+//         if (typeof process.versions.node !== 'undefined') {
+//           isNode = true;
+//         }
+//       }
+//     }
+//     return isNode;
+// }
+
+// const isBrowser = () => {
+//     return isNode() === false;
+// }
+
+// if ( isNode() ) {
+//     const { TextEncoder, TextDecoder } = require('util');
+//     globalThis.TextEncoder = TextEncoder;
+//     globalThis.TextDecoder = TextDecoder;
+// }
 
 // Contants
 const skLen = 32; // bytes
