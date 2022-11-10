@@ -758,22 +758,22 @@ export const signMessageAsync = async (
  *
  * @returns { number } The number of decimal places in the token
  */
-export const decimalPlaces = async ({
-    contractAddress,
-    chain,
-}: {
-    contractAddress: string;
-    chain: Chain;
-}): Promise<number> => {
-    const rpcUrl = LIT_CHAINS[chain].rpcUrls[0] as string;
+// export const decimalPlaces = async ({
+//     contractAddress,
+//     chain,
+// }: {
+//     contractAddress: string;
+//     chain: Chain;
+// }): Promise<number> => {
+//     const rpcUrl = LIT_CHAINS[chain].rpcUrls[0] as string;
 
-    const web3 = new JsonRpcProvider(rpcUrl);
+//     const web3 = new JsonRpcProvider(rpcUrl);
 
-    const contract = new Contract(
-        contractAddress,
-        (ABI_ERC20 as any).abi,
-        web3
-    );
+//     const contract = new Contract(
+//         contractAddress,
+//         (ABI_ERC20 as any).abi,
+//         web3
+//     );
 
-    return await contract['decimals']();
-};
+//     return await contract['decimals']();
+// };
