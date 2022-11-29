@@ -69,6 +69,17 @@
         "jestConfig": "packages/lit-node-client/jest.config.ts",
         "passWithNoTests": true
       }
+    },
+    "testWatch": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": [
+        "coverage/packages/lit-node-client"
+      ],
+      "options": {
+        "jestConfig": "packages/lit-node-client/jest.config.ts",
+        "passWithNoTests": true,
+        "watch": true
+      }
     }
   },
   "tags": []
