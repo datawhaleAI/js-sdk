@@ -10,8 +10,8 @@ export async function main() {
   const client = new LitNodeClient({
     litNetwork: LIT_NETWORK,
     debug: process.env.DEBUG === 'true' ?? LITCONFIG.TEST_ENV.debug,
-
     minNodeCount: LITCONFIG.TEST_ENV.minNodeCount,
+    checkNodeAttestation: false,
   });
   await client.connect();
 
