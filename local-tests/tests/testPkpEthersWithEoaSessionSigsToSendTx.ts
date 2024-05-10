@@ -57,7 +57,7 @@ export const testPkpEthersWithEoaSessionSigsToSendTx = async (
       );
     } else {
       throw new Error(
-        `❌ PKPEthersWallet should be able to send tx unexpected error: ${e.toString()}`
+        `❌ Error: ${e.toString()}`
       );
     }
   }
