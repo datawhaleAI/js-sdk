@@ -21,7 +21,7 @@ import nacl from 'tweetnacl';
  * Test Commands:
  * ✅ NETWORK=cayenne yarn test:local --filter=testSignMessageWithSolanaEncryptedKey
  * ✅ NETWORK=manzano yarn test:local --filter=testSignMessageWithSolanaEncryptedKey
- * ✅ NETWORK=localchain yarn test:local --filter=testSignMessageWithSolanaEncryptedKey
+ * ❔ NETWORK=localchain yarn test:local --filter=testSignMessageWithSolanaEncryptedKey
  */
 export const testSignMessageWithSolanaEncryptedKey = async (
   devEnv: TinnyEnvironment
