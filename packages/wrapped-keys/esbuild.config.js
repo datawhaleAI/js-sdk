@@ -53,34 +53,38 @@ module.exports = {
       './src/lib/litActions/solana/src/signTransactionWithSolanaEncryptedKey.js',
       './src/lib/litActions/solana/src/signMessageWithSolanaEncryptedKey.js',
       './src/lib/litActions/solana/src/generateEncryptedSolanaPrivateKey.js',
-    ],
-    bundle: true,
-    minify: true,
-    sourcemap: false,
-    outdir: './src/lib/generated/litActions/solana',
-    inject: ['./buffer.shim.js'],
-    plugins: [wrapIIFEInStringPlugin],
-  });
-  await esbuild.build({
-    entryPoints: [
       './src/lib/litActions/ethereum/src/signTransactionWithEthereumEncryptedKey.js',
       './src/lib/litActions/ethereum/src/signMessageWithEthereumEncryptedKey.js',
       './src/lib/litActions/ethereum/src/generateEncryptedEthereumPrivateKey.js',
+      './src/lib/litActions/common/src/exportPrivateKey.js',
     ],
     bundle: true,
     minify: true,
     sourcemap: false,
-    outdir: './src/lib/generated/litActions/ethereum',
+    outdir: './src/lib/generated/',
     inject: ['./buffer.shim.js'],
     plugins: [wrapIIFEInStringPlugin],
   });
-  await esbuild.build({
-    entryPoints: ['./src/lib/litActions/common/src/exportPrivateKey.js'],
-    bundle: true,
-    minify: true,
-    sourcemap: false,
-    outdir: './src/lib/generated/litActions/common',
-    inject: ['./buffer.shim.js'],
-    plugins: [wrapIIFEInStringPlugin],
-  });
+  // await esbuild.build({
+  //   entryPoints: [
+  //     './src/lib/litActions/ethereum/src/signTransactionWithEthereumEncryptedKey.js',
+  //     './src/lib/litActions/ethereum/src/signMessageWithEthereumEncryptedKey.js',
+  //     './src/lib/litActions/ethereum/src/generateEncryptedEthereumPrivateKey.js',
+  //   ],
+  //   bundle: true,
+  //   minify: true,
+  //   sourcemap: false,
+  //   outdir: './src/lib/generated/litActions/ethereum',
+  //   inject: ['./buffer.shim.js'],
+  //   plugins: [wrapIIFEInStringPlugin],
+  // });
+  // await esbuild.build({
+  //   entryPoints: ['./src/lib/litActions/common/src/exportPrivateKey.js'],
+  //   bundle: true,
+  //   minify: true,
+  //   sourcemap: false,
+  //   outdir: './src/lib/generated/litActions/common',
+  //   inject: ['./buffer.shim.js'],
+  //   plugins: [wrapIIFEInStringPlugin],
+  // });
 })();
